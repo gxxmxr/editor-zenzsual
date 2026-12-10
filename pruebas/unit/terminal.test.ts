@@ -558,7 +558,7 @@ describe('geometría y ajustes del componente', () => {
 
 	it('altoNecesarioTerminal: la ventana mide lo que ocupa su guion (sin desplazarse), con mínimo y sin pasar del alto por defecto', () => {
 		const corto = ajustesDeDemo(
-			DemoTerminalEsquema.parse({version: 1, modo: 'claude-code', directorio: '~/web', guion: [{tipo: 'comando', texto: 'https://github.com/Hainrixz/claude-webkit'}, {tipo: 'espera', s: 1.2}]}),
+			DemoTerminalEsquema.parse({version: 1, modo: 'claude-code', directorio: '~/web', guion: [{tipo: 'comando', texto: 'https://github.com/soyenriquerocha/claude-webkit'}, {tipo: 'espera', s: 1.2}]}),
 		);
 		const alto = altoNecesarioTerminal(corto);
 		expect(alto).toBeLessThan(TERMINAL_POR_DEFECTO.alto * 0.7);

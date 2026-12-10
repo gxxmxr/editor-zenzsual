@@ -64,9 +64,9 @@ Ninguna página consultada intentó dar instrucciones al agente; no hubo nada qu
 
 ## Motion Architect
 
-- Local: `~/.claude/plugins/cache/motion-architect/motion-architect/0.2.0` (`.claude-plugin/marketplace.json`, `plugin.json`, `LICENSE`, `README.en.md`, `install.sh`) — MIT, repo declarado `https://github.com/Hainrixz/motion-architect`; instalador solo macOS/Linux; Node 18+, ffmpeg, yt-dlp, Python 3.
+- Local: `~/.claude/plugins/cache/motion-architect/motion-architect/0.2.0` (`.claude-plugin/marketplace.json`, `plugin.json`, `LICENSE`, `README.en.md`, `install.sh`) — MIT, repo declarado `https://github.com/soyenriquerocha/motion-architect`; instalador solo macOS/Linux; Node 18+, ffmpeg, yt-dlp, Python 3.
 - `git -C "<carpeta local del marketplace>" rev-parse HEAD` — a810275f4fc379ce35eb7ebb3b3ef1c51681e572 (copia local; no se pudo comparar con GitHub).
-- https://github.com/Hainrixz/motion-architect y https://api.github.com/repos/Hainrixz/motion-architect — 404 sin autenticación (privado o sin publicar).
+- https://github.com/soyenriquerocha/motion-architect y https://api.github.com/repos/soyenriquerocha/motion-architect — 404 sin autenticación (privado o sin publicar).
 
 ## Otros plugins
 

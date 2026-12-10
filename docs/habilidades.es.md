@@ -91,6 +91,6 @@ Las skills que no son plugins de Claude Code (las de Remotion y las de Emil Kowa
 ## Motion Architect
 
 - **Qué es:** un agente de Claude Code para motion graphics con Remotion: estudia tus referencias, arma tu marca, escribe un storyboard que apruebas, anima y renderiza en vertical, horizontal, cuadrado o 4:5. Versión del plugin: 0.2.0. Su instalador solo soporta macOS y Linux.
-- **Instalar (según su README):** `git clone https://github.com/Hainrixz/motion-architect.git` y luego `./install.sh`. Su manifiesto declara el marketplace `motion-architect` con el plugin `motion-architect`, así que `/plugin marketplace add Hainrixz/motion-architect` y `/plugin install motion-architect@motion-architect` deberían funcionar.
+- **Instalar (según su README):** `git clone https://github.com/soyenriquerocha/motion-architect.git` y luego `./install.sh`. Su manifiesto declara el marketplace `motion-architect` con el plugin `motion-architect`, así que `/plugin marketplace add soyenriquerocha/motion-architect` y `/plugin install motion-architect@motion-architect` deberían funcionar.
 - **Estado: sin verificar.** El 2026-10-11 el repo de GitHub respondió 404 a peticiones anónimas (privado o sin publicar), por eso no está en `marketplaces.json`. Agrégalo cuando sea público.
 - **Licencia:** MIT, según su `LICENSE` y su `plugin.json`. Renderiza con Remotion, así que aplica la licencia de Remotion.

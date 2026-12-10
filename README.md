@@ -79,7 +79,7 @@ Si algo cuesta dinero, Claude te dice cuánto y espera tu "sí" en ese mismo tur
 Clona el repo y entra:
 
 ```bash
-git clone https://github.com/Hainrixz/video-editor-architect.git mi-editor
+git clone https://github.com/soyenriquerocha/video-editor-architect.git mi-editor
 cd mi-editor
 npm ci
 npm run instalar          # te muestra el plan: qué falta y cómo se instala
@@ -243,7 +243,7 @@ Issues y PRs en español o inglés. Si tocas el motor, corre `npx vitest run` y 
   <img alt="La serie Architect: Jarvis Architect, Motion Architect y Video Editor Architect" src="assets/banner-serie.svg" width="100%">
 </picture>
 
-Video Editor Architect es parte de la serie Architect de [tododeia](https://tododeia.com), junto con [Jarvis Architect](https://github.com/Hainrixz/jarvis-architect) y [Motion Architect](https://github.com/Hainrixz/motion-architect). Lo hizo Enrique Rocha ([@soyenriquerocha](https://www.instagram.com/soyenriquerocha)).
+Video Editor Architect es parte de la serie Architect de [tododeia](https://tododeia.com), junto con [Jarvis Architect](https://github.com/soyenriquerocha/jarvis-architect) y [Motion Architect](https://github.com/soyenriquerocha/motion-architect). Lo hizo Enrique Rocha ([@soyenriquerocha](https://www.instagram.com/soyenriquerocha)).
 
 Nació de su propio editor de reels: el motor es el mismo con el que edita los suyos, sin sus datos.
 
@@ -258,10 +258,10 @@ Nació de su propio editor de reels: el motor es el mismo con el que edita los s
 </p>
 
 <p align="center">
-  <a href="https://star-history.com/#Hainrixz/video-editor-architect&Date">
+  <a href="https://star-history.com/#soyenriquerocha/video-editor-architect&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hainrixz/video-editor-architect&type=Date&theme=dark">
-      <img alt="Historial de estrellas de Video Editor Architect" src="https://api.star-history.com/svg?repos=Hainrixz/video-editor-architect&type=Date" width="600">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=soyenriquerocha/video-editor-architect&type=Date&theme=dark">
+      <img alt="Historial de estrellas de Video Editor Architect" src="https://api.star-history.com/svg?repos=soyenriquerocha/video-editor-architect&type=Date" width="600">
     </picture>
   </a>
 </p>
