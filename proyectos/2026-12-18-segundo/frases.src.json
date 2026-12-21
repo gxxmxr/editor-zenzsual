@@ -1,0 +1,152 @@
+{
+ "zooms": [
+  {
+   "desde": "o6.7",
+   "hasta": "o8.9",
+   "escala": 1.15,
+   "cy": 760
+  },
+  {
+   "desde": "o23.55",
+   "hasta": "o25.5",
+   "escala": 1.1,
+   "cy": 760
+  },
+  {
+   "desde": "o36.9",
+   "hasta": "o38.4",
+   "escala": 1.12,
+   "cy": 760
+  },
+  {
+   "desde": "o54.97",
+   "hasta": "o57.4",
+   "escala": 1.12,
+   "cy": 760
+  }
+ ],
+ "bloques": [
+  {
+   "tipo": "pila",
+   "hasta": "o21.7",
+   "y": 235,
+   "renglones": [
+    {
+     "t": "rehidratación",
+     "d": "o18.89",
+     "estilo": "acento"
+    },
+    {
+     "t": "paso 1: limpieza",
+     "d": "o19.8",
+     "estilo": "pildora"
+    }
+   ]
+  },
+  {
+   "tipo": "producto",
+   "src": "biblioteca/productos/espuma-travel.png",
+   "desde": "o21.79",
+   "hasta": "o25.5",
+   "x": 175,
+   "y": 610,
+   "alto": 460
+  },
+  {
+   "tipo": "pila",
+   "hasta": "o25.5",
+   "y": 235,
+   "renglones": [
+    {
+     "t": "espuma limpiadora",
+     "d": "o21.79",
+     "estilo": "grande"
+    },
+    {
+     "t": "solo externa",
+     "d": "o24.74",
+     "estilo": "acento"
+    }
+   ]
+  },
+  {
+   "tipo": "producto",
+   "src": "biblioteca/productos/gel-hidratante.png",
+   "desde": "o31.44",
+   "hasta": "o38.4",
+   "x": 180,
+   "y": 610,
+   "alto": 460
+  },
+  {
+   "tipo": "pila",
+   "hasta": "o38.4",
+   "y": 235,
+   "renglones": [
+    {
+     "t": "gel íntimo",
+     "d": "o31.44",
+     "estilo": "grande"
+    },
+    {
+     "t": "ácido hialurónico",
+     "d": "o32.24",
+     "estilo": "acento"
+    },
+    {
+     "t": "base de agua",
+     "d": "o36.2",
+     "estilo": "pildora"
+    }
+   ]
+  },
+  {
+   "tipo": "pila",
+   "hasta": "o53.65",
+   "y": 235,
+   "renglones": [
+    {
+     "t": "gel Long Lasting",
+     "d": "o50.0",
+     "estilo": "marca"
+    },
+    {
+     "t": "ácido hialurónico",
+     "d": "o50.55",
+     "estilo": "acento"
+    },
+    {
+     "t": "tremella y ácido láctico",
+     "d": "o51.4",
+     "estilo": "pildora"
+    }
+   ]
+  },
+  {
+   "tipo": "pila",
+   "hasta": "o59.1",
+   "y": 235,
+   "renglones": [
+    {
+     "t": "2 veces por semana",
+     "d": "o56.02",
+     "estilo": "grande"
+    },
+    {
+     "t": "óvulos RenoVa",
+     "d": "o57.57",
+     "estilo": "marca"
+    }
+   ]
+  },
+  {
+   "tipo": "producto",
+   "src": "biblioteca/productos/renova.png",
+   "desde": "o57.57",
+   "hasta": "o59.1",
+   "x": 172,
+   "y": 455,
+   "alto": 270
+  }
+ ]
+}

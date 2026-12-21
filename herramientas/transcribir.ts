@@ -224,7 +224,7 @@ export function promptVocabulario(rutaVocabulario = join(RAIZ, 'biblioteca', 'vo
 }
 
 export function argumentosWhisper(h: Herramientas, rutaTramo: string, baseSalida: string, prompt: string): string[] {
-	const args = ['-m', h.modelo, '-f', rutaTramo, '-of', baseSalida, '-l', PARAMETROS.idioma, '-nfa', '--dtw', 'large.v3', '-ojf', '-sns'];
+	const args = ['-m', h.modelo, '-f', rutaTramo, '-of', baseSalida, '-l', PARAMETROS.idioma, '-nfa', '--dtw', (process.env.EDITOR_WHISPER_MODELO ?? '').includes('turbo') ? 'large.v3.turbo' : 'large.v3', '-ojf', '-sns'];
 	if (prompt) args.push('--prompt', prompt, '--carry-initial-prompt');
 	args.push('-t', String(PARAMETROS.hilos));
 	return args;

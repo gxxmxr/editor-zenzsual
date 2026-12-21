@@ -512,7 +512,7 @@ export const DEPENDENCIAS: readonly Dependencia[] = [
 		item: 'Modelo large-v3',
 		obligatorio: true,
 		sistemas: TODOS,
-		revisar: (c) => chequeoArchivo('Modelo large-v3', rutaModeloWhisper('whisper', {env: c.env, home: c.home}), 2_900_000_000, `${comoInstalar('modelo-whisper', c.s)} (${MODELO_WHISPER})`),
+		revisar: (c) => chequeoArchivo('Modelo large-v3', rutaModeloWhisper('whisper', {env: c.env, home: c.home}), (c.env.EDITOR_WHISPER_MODELO ?? '').includes('turbo') ? 500_000_000 : 2_900_000_000, `${comoInstalar('modelo-whisper', c.s)} (${MODELO_WHISPER})`),
 	},
 	{
 		item: 'VAD silero',

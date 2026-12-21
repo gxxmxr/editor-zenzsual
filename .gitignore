@@ -48,3 +48,6 @@ Thumbs.db
 
 # Accesos de Remotion: los crea `npm ci` (herramientas/preparar-public.ts) según el sistema.
 /public/
+
+# Herramientas de terceros instaladas aparte (VoiceStudio, AGPL-3.0)
+vendor/

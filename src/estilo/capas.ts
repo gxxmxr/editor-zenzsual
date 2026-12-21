@@ -16,6 +16,7 @@
  * pisan estos campo por campo.
  */
 import {aCuadro, type Edicion} from '../esquema/edicion';
+import {resolverDosLetras, type EstiloDosLetras} from './titular-dos-letras';
 import {BASE_ALTO, BASE_ANCHO, candidata, esIdFuente, pesoDisponible, type IdFuente} from './fuentes';
 import {
 	ESCRITURA_MEDIDA,
@@ -124,6 +125,8 @@ export type EstiloTitular = {
 	/** Ancho máximo de cada renglón, ya con el contorno. Si no cabe, el titular se achica entero. */
 	ancho_max: number;
 	sombra: Sombra;
+	/** Gancho de dos letras con caja (src/estilo/titular-dos-letras.ts). Sin esto, el titular fijo de siempre. */
+	dos_letras?: EstiloDosLetras;
 };
 
 /** Entrada de las tarjetas: "corte" (lo de tus reels), "pop" (el de los stickers) o "escritura" (letra por letra). */
@@ -370,6 +373,7 @@ export function resolverEstiloTitular(parcial: unknown = {}): EstiloTitular {
 		interlineado_px: numero(parcial.interlineado_px, d.interlineado_px, 1, 1000),
 		ancho_max: numero(parcial.ancho_max, d.ancho_max, 50, 4000),
 		sombra: juntarSombra(parcial.sombra, d.sombra),
+		...(esObjeto(parcial.dos_letras) ? {dos_letras: resolverDosLetras(parcial.dos_letras)} : {}),
 	};
 }
 

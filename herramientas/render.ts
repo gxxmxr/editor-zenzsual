@@ -25,7 +25,7 @@
  */
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync} from 'node:fs';
+import {existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, unlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, relative, resolve, sep} from 'node:path';
 import {parseArgs} from 'node:util';
@@ -395,16 +395,31 @@ function falloRemotion(que: string, error: unknown, slug: string): FalloEditor {
 }
 
 /** Borra la carpeta temporal del bundle sin tocar jamás lo que enlaza su public/ (tus proyectos). */
-function borrarBundle(dir: string): void {
+export function borrarBundle(dir: string): void {
 	const real = resolve(dir);
 	if (!real.startsWith(resolve(tmpdir()) + sep) || !real.includes('remotion-webpack-bundle-')) return;
+	// Los accesos se quitan uno por uno ANTES de borrar: apuntan a tus proyectos y tu biblioteca. Si uno no se deja
+	// quitar, la carpeta temporal se queda (no pesa) en vez de arriesgar lo que hay del otro lado.
+	const esAcceso = (ruta: string): boolean => lstatSync(ruta, {throwIfNoEntry: false})?.isSymbolicLink() ?? false;
 	const publico = join(real, 'public');
+	const accesos = esAcceso(publico) ? [publico] : existsSync(publico) ? readdirSync(publico).map((n) => join(publico, n)).filter(esAcceso) : [];
 	try {
-		if (lstatSync(publico).isSymbolicLink()) unlinkSync(publico);
+		for (const a of accesos) unlinkSync(a);
 	} catch {
-		// sin public/: nada que desenlazar
+		return;
 	}
+	if (accesos.some(esAcceso)) return;
 	rmSync(real, {recursive: true, force: true});
+}
+
+/**
+ * Windows: Remotion copiaría public/ recreando sus accesos como symlinks, y eso pide permisos de administrador (EPERM).
+ * Se arma el bundle sin public/ y se le ponen los mismos accesos como junctions, que no piden permisos.
+ */
+export function enlazarPublicEnWindows(serveUrl: string, publico: string): void {
+	const destino = join(serveUrl, 'public');
+	mkdirSync(destino, {recursive: true});
+	for (const n of readdirSync(publico)) symlinkSync(realpathSync(join(publico, n)), join(destino, n), 'junction');
 }
 
 // ───────────────────────── render ─────────────────────────
@@ -529,7 +544,11 @@ export async function renderizar(op: OpcionesRender): Promise<ResultadoRender> {
 		avisar(`Render ${borrador ? 'borrador' : cuatroK ? 'final 4K (2160×3840)' : 'final'} de ${slug} v${version} (${cuadros} cuadros)…`);
 		serveUrl = await cronometrar('bundle', async () => {
 			try {
-				return await motor.bundle({entryPoint: join(RAIZ, 'src', 'index.ts'), rootDir: RAIZ, publicDir: join(RAIZ, 'public'), symlinkPublicDir: true, enableCaching: true, onProgress: () => {}});
+				const publico = join(RAIZ, 'public');
+				const windows = process.platform === 'win32';
+				const url = await motor.bundle({entryPoint: join(RAIZ, 'src', 'index.ts'), rootDir: RAIZ, publicDir: windows ? join(tmpdir(), 'editor-sin-public') : publico, symlinkPublicDir: true, enableCaching: true, onProgress: () => {}});
+				if (windows) enlazarPublicEnWindows(url, publico);
+				return url;
 			} catch (error) {
 				throw falloRemotion(`armar el bundle de ${slug}`, error, slug);
 			}

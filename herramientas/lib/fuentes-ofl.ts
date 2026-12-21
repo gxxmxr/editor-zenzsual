@@ -26,7 +26,8 @@ import {pythonVenv, RAIZ_PROYECTO} from './plataforma.ts';
 export const COMMIT_FUENTES = '9710da1eacb3be272583c3224dcb70f9da6eadbb';
 const URL_BASE = `https://raw.githubusercontent.com/google/fonts/${COMMIT_FUENTES}/ofl`;
 
-type Instancia = {archivo: string; sha256: string; ejes: string[]};
+/** `sha256Windows`: huella en Windows x64, donde quitar traslapes redondea distinto (máx. 1 unidad de 2048). */
+type Instancia = {archivo: string; sha256: string; sha256Windows?: string; ejes: string[]};
 export type FamiliaOfl = {
 	carpeta: string;
 	/** Ruta dentro de google/fonts/ofl (ya codificada para URL). */
@@ -65,9 +66,9 @@ export const FAMILIAS_OFL: readonly FamiliaOfl[] = [
 		sha256Fuente: '29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031',
 		ofl: {ruta: 'inter/OFL.txt', sha256: '5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57'},
 		instancias: [
-			{archivo: 'Inter-SemiBold.ttf', sha256: '4e2353ba2b6a3514acdfe5d2409ad59468bb4d0b8ee01aabf03120ecf2dae95a', ejes: ['wght=600', 'opsz=14']},
-			{archivo: 'Inter-Bold.ttf', sha256: 'd289ec2c941d44e340fdc16adae7e82dbb3674c3ce6ed7d7c0d5d0558f5aa73e', ejes: ['wght=700', 'opsz=14']},
-			{archivo: 'Inter-ExtraBold.ttf', sha256: '0a63d47e990a5107e1fa64c5c904458fdebf11c86f3a56f9c0e07a42bd8f13e7', ejes: ['wght=800', 'opsz=14']},
+			{archivo: 'Inter-SemiBold.ttf', sha256: '4e2353ba2b6a3514acdfe5d2409ad59468bb4d0b8ee01aabf03120ecf2dae95a', sha256Windows: 'a9801cb4bc6c57ed2e918935249ec8a68d9ed398ee5da891df2fe391a5e5a27e', ejes: ['wght=600', 'opsz=14']},
+			{archivo: 'Inter-Bold.ttf', sha256: 'd289ec2c941d44e340fdc16adae7e82dbb3674c3ce6ed7d7c0d5d0558f5aa73e', sha256Windows: '42eb54f7b7d5157f6b53139a5676433637e345a9866e0461edf5a1e48226fd5b', ejes: ['wght=700', 'opsz=14']},
+			{archivo: 'Inter-ExtraBold.ttf', sha256: '0a63d47e990a5107e1fa64c5c904458fdebf11c86f3a56f9c0e07a42bd8f13e7', sha256Windows: 'a2ab6c0a66194f4af2283c111c62f1bd9a6c8019e010f50f608bcbdfa4812654', ejes: ['wght=800', 'opsz=14']},
 		],
 	},
 	{
@@ -108,6 +109,21 @@ export const FAMILIAS_OFL: readonly FamiliaOfl[] = [
 		sha256Fuente: null,
 		ofl: {ruta: 'caveat/OFL.txt', sha256: '1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b'},
 		instancias: [{archivo: 'Caveat-Bold.ttf', sha256: '87d9a31f0993aada44ccd0a9f91faf92407f6f08c71afb410181afb85f1f49f8', ejes: ['wght=700']}],
+	},
+	// Estilo Zenzsual TikTok (estilo/estilos/zenzsual-tiktok). La huella de Montserrat se sacó en Windows x64.
+	{
+		carpeta: 'montserrat',
+		fuente: 'montserrat/Montserrat%5Bwght%5D.ttf',
+		sha256Fuente: '0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7',
+		ofl: {ruta: 'montserrat/OFL.txt', sha256: '8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e'},
+		instancias: [{archivo: 'Montserrat-ExtraBold.ttf', sha256: '04530180b4d6e90b6d327323a03591cb5e9d61fecca7f0fcc6d877710889cd7a', ejes: ['wght=800']}],
+	},
+	{
+		carpeta: 'bebas-neue',
+		fuente: 'bebasneue/BebasNeue-Regular.ttf',
+		sha256Fuente: '08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73',
+		ofl: {ruta: 'bebasneue/OFL.txt', sha256: '72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341'},
+		instancias: {archivo: 'BebasNeue-Regular.ttf'},
 	},
 ];
 
@@ -177,7 +193,7 @@ export async function prepararFuentes(op: {raiz?: string; python?: string; todas
 						throw fallo('preparar las fuentes', `fonttools no pudo instanciar ${inst.archivo}`, 'revisa que el .venv traiga fonttools y skia-pathops (npx tsx herramientas/doctor.ts)', 1, r.stderr);
 					}
 					const real = sha256(readFileSync(salida));
-					if (real !== inst.sha256) {
+					if (real !== inst.sha256 && !(process.platform === 'win32' && real === inst.sha256Windows)) {
 						throw fallo('preparar las fuentes', `${inst.archivo} salió con otro sha256 (${real.slice(0, 12)}…)`, 'usa las versiones fijas de herramientas/py/requirements.txt (fonttools 4.63.0, skia-pathops 0.9.2)', 1);
 					}
 					copyFileSync(salida, join(destino, inst.archivo)); // copia: temporal y proyecto pueden estar en discos distintos

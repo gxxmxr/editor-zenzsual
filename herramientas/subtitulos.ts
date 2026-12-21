@@ -1140,8 +1140,16 @@ export async function generarSubtitulos(opciones: OpcionesSubtitulos): Promise<R
 		parcial.y = zona.subtitulos_y;
 		origen.y = `${zona.nota} (perfil del estilo → motor.zona.subtitulos_y) sobre lo medido${medido !== undefined ? ` (${origen.y ?? 'estilo.json'} = ${medido})` : ''}`;
 	}
+	// Lo que el estilo activo decide de los subtítulos (perfil.json → motor.subtitulos) pisa lo medido, campo por campo.
+	const decididos = opciones.estilo === undefined && rutaMini === ESTILO_COMPLETO ? leerPerfilMotor().subtitulos : undefined;
+	const {min_palabras: minDecidido, max_palabras: maxDecidido, ...dibujoDecidido} = decididos ?? {};
+	for (const [campo, valor] of Object.entries(dibujoDecidido)) {
+		if (valor === undefined || (campo === 'fuente' && opciones.fuente !== undefined)) continue;
+		(parcial as Record<string, unknown>)[campo] = valor;
+		origen[campo] = 'perfil del estilo → motor.subtitulos';
+	}
 	const estiloPrevio = resolverEstilo(parcial);
-	if (mini?.altoMayusculaPx !== undefined && mini.estilo.tamano_px === undefined) {
+	if (mini?.altoMayusculaPx !== undefined && mini.estilo.tamano_px === undefined && dibujoDecidido.tamano_px === undefined) {
 		// El alto de mayúscula medido se vuelve tamaño de letra con la fuente elegida.
 		parcial.tamano_px = Math.round((mini.altoMayusculaPx / candidata(estiloPrevio.fuente).altoMayuscula) * 10) / 10;
 		origen.tamano_px = `${origen.alto_mayuscula_px} ÷ alto de mayúscula de ${candidata(estiloPrevio.fuente).nombre}`;
@@ -1152,6 +1160,15 @@ export async function generarSubtitulos(opciones: OpcionesSubtitulos): Promise<R
 	const vocabulario = leerTerminos(join(raiz, 'biblioteca', 'vocabulario.json'));
 	if (vocabulario.aviso) avisos.push(vocabulario.aviso);
 	const parametros: ParametrosAgrupador = {...PARAMETROS_POR_DEFECTO, ...(mini?.parametros ?? {}), terminos: vocabulario.terminos};
+	if (minDecidido !== undefined) {
+		parametros.minPalabras = minDecidido;
+		parametros.palabrasObjetivo = Math.max(minDecidido, Math.min(parametros.palabrasObjetivo, maxDecidido ?? parametros.maxPalabras));
+		origen.min_palabras = origen.palabras_objetivo = 'perfil del estilo → motor.subtitulos';
+	}
+	if (maxDecidido !== undefined) {
+		parametros.maxPalabras = maxDecidido;
+		origen.max_palabras = 'perfil del estilo → motor.subtitulos';
+	}
 	if (opciones.adelantoCuadros !== undefined) {
 		parametros.adelantoCuadros = opciones.adelantoCuadros;
 		origen.adelanto_cuadros = '--adelanto-cuadros';

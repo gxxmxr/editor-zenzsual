@@ -1,0 +1,21 @@
+{
+	"version": 1,
+	"nombre": "Zenzsual",
+	"handle": "tusaludintima",
+	"plataforma": "tiktok",
+	"idioma": "es",
+	"estilo_activo": "zenzsual-tiktok",
+	"corpus": {
+		"instagram_id": null,
+		"carpetas_apify": [],
+		"carpetas_ytdlp": [],
+		"carpetas_extra": [],
+		"crudos": []
+	},
+	"sfx": {
+		"solo_fuentes": [],
+		"pixabay": null
+	},
+	"voz": null,
+	"whisper_modelo": null
+}

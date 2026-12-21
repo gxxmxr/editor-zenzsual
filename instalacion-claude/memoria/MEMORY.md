@@ -1,0 +1,6 @@
+- [Uniones de voz limpias](uniones-de-voz-limpias.md) — nunca partir la última palabra antes de una animación
+- [Mockups al nombrar productos](mockups-al-nombrar-productos.md) — mockup oficial animado en cada mención permitida
+- [Título viejo sin difuminado](titulo-viejo-sin-difuminado.md) — dejar el título o cubrir con animación, nunca panel borroso
+- [Animaciones explicativas](animaciones-explicativas.md) — modelo: "¿Qué pasa en la menopausia?", solo mockups oficiales
+- [Título inicial gancho](titulo-inicial-gancho.md) — construirlo sobre el tema del video, no copiar lo que se oye
+- [Sin revisor de audio](sin-revisor-de-audio.md) — entregar directo; solo lectura previa y uniones.py

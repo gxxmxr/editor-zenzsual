@@ -1,0 +1,37 @@
+{
+	"estilo": "zenzsual-tiktok",
+	"fecha": "2026-12-16",
+	"origen": "propios",
+	"perfiles": [
+		"@tusaludintima"
+	],
+	"reels": [
+		{
+			"id": "r1",
+			"archivo": "WhatsApp 6.59.47 PM",
+			"duracion_s": 32.2,
+			"analisis": "referencias/estilos/zenzsual-tiktok/r1/"
+		},
+		{
+			"id": "r2",
+			"archivo": "WhatsApp 7.00.57 PM",
+			"duracion_s": 31.1,
+			"analisis": "referencias/estilos/zenzsual-tiktok/r2/"
+		},
+		{
+			"id": "r3",
+			"archivo": "WhatsApp 7.03.22 PM",
+			"duracion_s": 36.2,
+			"analisis": "referencias/estilos/zenzsual-tiktok/r3/"
+		},
+		{
+			"id": "r4",
+			"archivo": "WhatsApp 7.03.32 PM",
+			"duracion_s": 143.7,
+			"analisis": "referencias/estilos/zenzsual-tiktok/r4/"
+		}
+	],
+	"lo_que_le_gusta": "Titular de r1 y r2 (Bebas Neue + Impact en caja rosa) y subtítulos rosas con borde blanco, palabra por palabra",
+	"lo_que_no": "",
+	"base": "base-neutra"
+}

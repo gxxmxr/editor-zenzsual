@@ -24,7 +24,7 @@ import {ESTILO_TARJETA_POR_DEFECTO} from '../../src/estilo/capas.ts';
 import {aplicarDecisionTarjetas, type DecisionZona} from '../../src/estilo/zona-segura.ts';
 import {fallo} from './fallo.ts';
 import {RAIZ} from './manifest.ts';
-import {leerPerfilMotor} from './perfil-estilo.ts';
+import {leerPerfilMotor, type PerfilMotor} from './perfil-estilo.ts';
 
 export const RUTA_ESTILO = join(RAIZ, 'estilo', 'estilo.json');
 export const RUTA_MOMENTOS = join(RAIZ, 'estilo', 'momentos.jsonl');
@@ -294,7 +294,12 @@ export function configSubtitulos(e: Estilo, zona: DecisionZona = zonaActiva()): 
 }
 
 /** Lo que va en edicion.estilos.titular (para resolverEstiloTitular). */
-export const configTitular = (e: Estilo): Record<string, unknown> => sinOrigen(e.titular.config as Record<string, unknown>);
+export function configTitular(e: Estilo, decidido: PerfilMotor['titular'] = leerPerfilMotor().titular): Record<string, unknown> {
+	const medido = sinOrigen(e.titular.config as Record<string, unknown>);
+	if (!decidido) return medido;
+	const {hasta_s, dos_letras, ...resto} = decidido;
+	return {...medido, ...resto, ...(dos_letras ? {dos_letras: {...dos_letras, ...(hasta_s === undefined ? {} : {hasta_s})}} : {})};
+}
 /**
  * Lo que va en edicion.estilos.tarjetas (para resolverEstiloTarjeta): lo medido con la zona del estilo activo encima
  * (src/estilo/zona-segura.ts → aplicarDecisionTarjetas: letra, relleno, ancho máximo y bajada).

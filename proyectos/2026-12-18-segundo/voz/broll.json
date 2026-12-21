@@ -1,0 +1,136 @@
+{
+ "renova": {
+  "duracion_s": 7.8667,
+  "productos": [
+   "biblioteca/productos/renova.png"
+  ],
+  "frases": [
+   {
+    "desde": 0,
+    "icono": "brillo",
+    "escena": "caja",
+    "palabras": [
+     {
+      "t": "el",
+      "d": 0.15
+     },
+     {
+      "t": "ácido",
+      "d": 0.44,
+      "clave": true
+     },
+     {
+      "t": "hialurónico",
+      "d": 0.7,
+      "clave": true
+     }
+    ],
+    "etiquetas": [
+     "ácido hialurónico"
+    ]
+   },
+   {
+    "desde": 1.18,
+    "icono": "sol",
+    "escena": "caja",
+    "palabras": [
+     {
+      "t": "la",
+      "d": 1.24
+     },
+     {
+      "t": "vitamina",
+      "d": 1.51,
+      "clave": true
+     },
+     {
+      "t": "E",
+      "d": 1.99,
+      "clave": true
+     }
+    ],
+    "etiquetas": [
+     "vitamina E"
+    ]
+   },
+   {
+    "desde": 2.05,
+    "icono": "flor",
+    "escena": "caja",
+    "palabras": [
+     {
+      "t": "el",
+      "d": 2.11
+     },
+     {
+      "t": "black",
+      "d": 2.49,
+      "clave": true
+     },
+     {
+      "t": "cohosh",
+      "d": 2.52,
+      "clave": true
+     },
+     {
+      "t": "y",
+      "d": 2.97
+     },
+     {
+      "t": "la",
+      "d": 3.18
+     },
+     {
+      "t": "linaza",
+      "d": 3.42,
+      "clave": true
+     }
+    ],
+    "etiquetas": [
+     "black cohosh",
+     "linaza"
+    ]
+   },
+   {
+    "desde": 4.18,
+    "icono": "corazon",
+    "escena": "caja",
+    "palabras": [
+     {
+      "t": "manteca",
+      "d": 4.24,
+      "clave": true
+     },
+     {
+      "t": "de",
+      "d": 4.66
+     },
+     {
+      "t": "cacao",
+      "d": 4.7,
+      "clave": true
+     },
+     {
+      "t": "micronizada",
+      "d": 5.13
+     },
+     {
+      "t": "orgánica",
+      "d": 5.83
+     },
+     {
+      "t": "sin",
+      "d": 6.49
+     },
+     {
+      "t": "fragancia",
+      "d": 6.7
+     }
+    ],
+    "etiquetas": [
+     "manteca de cacao"
+    ]
+   }
+  ]
+ }
+}

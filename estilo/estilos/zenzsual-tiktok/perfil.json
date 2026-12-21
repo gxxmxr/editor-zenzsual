@@ -1,0 +1,156 @@
+{
+	"id": "zenzsual-tiktok",
+	"version": 1,
+	"estado": "aprobado",
+	"cuenta": "zenzsual",
+	"fecha": "2026-12-16",
+	"documento": "estilo/estilos/zenzsual-tiktok/perfil.md",
+	"base": "base-neutra",
+	"referencia": {
+		"proyecto": null,
+		"edicion": null,
+		"final": null,
+		"veredicto": null
+	},
+	"velocidad": {
+		"factor": 1
+	},
+	"cortes": {
+		"solo_silencios": true,
+		"sin_aires": false,
+		"quitar_repeticiones_y_autocorrecciones": true
+	},
+	"titular": {
+		"por_defecto": "gancho de dos letras, primeros 2.2 s",
+		"referencia": "r1 y r2"
+	},
+	"subtitulos": {
+		"min_palabras": 1,
+		"max_palabras": 1,
+		"y": 1200,
+		"color": "#ED0E5E",
+		"borde": "#FFFFFF"
+	},
+	"tarjetas": {
+		"palabras_min": 1,
+		"palabras_max": 3,
+		"por_minuto": {
+			"valor": 0.25,
+			"n": 4,
+			"fuente": "1 tarjeta en 243 s de r1–r4 (VI); se ponen a mano"
+		},
+		"con_emoji": 0,
+		"prompt_tecleado": true,
+		"literales": true
+	},
+	"stickers": {
+		"por_minuto": {
+			"valor": 0,
+			"n": 4,
+			"fuente": "r1–r4: solo carrito y flecha en el cierre"
+		},
+		"sin_repetir_assets": true
+	},
+	"memes": {
+		"por_minuto": {
+			"valor": 0,
+			"n": 4,
+			"fuente": "r1–r4: ninguno"
+		}
+	},
+	"sfx": {
+		"solo_fuentes": [],
+		"archivo": "biblioteca/sfx/preferencias.json"
+	},
+	"zona_segura": {
+		"x": [
+			135,
+			945
+		],
+		"y": [
+			220,
+			1600
+		],
+		"puede_tapar_cara": false
+	},
+	"demos": {
+		"tema": "oscuro"
+	},
+	"no_va": [
+		"memes",
+		"stickers decorativos",
+		"zooms de edición",
+		"motion graphics",
+		"música no pedida"
+	],
+	"referencias": [
+		"r1",
+		"r2",
+		"r3",
+		"r4"
+	],
+	"exportar_4k": {
+		"si_crudo_4k": true
+	},
+	"direccion": {
+		"sin_borrador_automatico": false,
+		"nota": "el borrador del director propone las tarjetas; con sin_stickers en notas-director.json"
+	},
+	"motor": {
+		"version": 1,
+		"velocidad": {
+			"factor": 1,
+			"decision": "sin acelerar: no se midió aceleración en r1–r4"
+		},
+		"aires": {
+			"hueco_minimo_s": 0.3,
+			"umbral_sobre_piso_db": 12,
+			"quitar_sueltos_s": 0,
+			"decision": "corta pausas de más de 0.3 s (en r1–r3 la mayor es 0.50 s, n=315 palabras)"
+		},
+		"zona": {
+			"subtitulos_y": 1200,
+			"nota": "centro de los subtítulos en r2",
+			"puede_tapar_cara": false,
+			"nota_cara": "las capas no tapan la boca; el titular va a la altura del pecho"
+		},
+		"ritmo": {
+			"tarjetas_por_min": 0,
+			"stickers_por_min": 0,
+			"tarjetas_con_emoji": 0,
+			"fuente": "r1–r4: 1 tarjeta en 243 s; se piden a mano"
+		},
+		"decisiones": [
+			{
+				"fecha": "2026-12-16",
+				"tema": "titular y subtítulos",
+				"cita": "vas a usar la primera fuente, Bebas New en color blanco con un sombreado negro. Y la segunda fuente es Impact con color (d22161) y el fondo va a ser un fondo rosadito (ffb8c9) y para subtitulos Rosa con borde blanco, palabra por palabra."
+			}
+		],
+		"subtitulos": {
+			"fuente": "montserrat",
+			"peso": 800,
+			"tamano_px": 74,
+			"color": "#ED0E5E",
+			"borde_px": 6,
+			"color_borde": "#FFFFFF",
+			"y": 1200,
+			"mayusculas": false,
+			"minusculas": true,
+			"quitar_puntuacion": true,
+			"min_palabras": 1,
+			"max_palabras": 1
+		},
+		"titular": {
+			"hasta_s": 2.2,
+			"x": 540,
+			"y": 1153,
+			"dos_letras": {
+				"color_1": "#FFFFFF",
+				"color_sombra": "#000000",
+				"color_2": "#D22161",
+				"color_caja": "#FFB8C9"
+			}
+		}
+	}
+}

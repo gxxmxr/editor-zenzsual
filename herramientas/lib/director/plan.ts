@@ -12,7 +12,7 @@
  * barbilla (como en tus tomas de cerca).
  */
 import {z} from 'zod';
-import type {Edicion} from '../../../src/esquema/edicion.ts';
+import {DesenfoqueZona, type Edicion} from '../../../src/esquema/edicion.ts';
 import {esMeme, MEME} from '../../../src/estilo/memes.ts';
 import {ESCENA, MotionEsquema, TARJETA_MOTION, duracionMinimaMotion, esMotionLibre} from '../../../src/estilo/motion.ts';
 import {pistaCabeza} from '../../../src/estilo/anclaje.ts';
@@ -79,6 +79,22 @@ export const NotasEsquema = z.object({
 				ancho: z.number().positive().optional(),
 				...Momento,
 			}),
+		)
+		.default([]),
+	/**
+	 * Palabras o frases que se callan en la voz y se quitan del subtítulo, todas las veces que se dicen
+	 * (herramientas/lib/silenciar.ts). `antes_s` / `despues_s`: aire de cada lado (0.10 s si no se dice; negativo si Whisper puso ese borde de más).
+	 */
+	silenciar: z.array(z.union([z.string().min(1), z.object({texto: z.string().min(1), antes_s: z.number().min(-0.5).max(1).optional(), despues_s: z.number().min(-0.5).max(1).optional()})])).default([]),
+	/**
+	 * Zonas de tu toma que se desenfocan. `claves` a mano, o `archivo` con las que sigue solo
+	 * herramientas/py/desenfocar.py (relativo a la carpeta del proyecto). x, y = centro en base 1080×1920.
+	 */
+	desenfocar: z
+		.array(
+			z
+				.object({archivo: z.string().min(1).optional(), claves: DesenfoqueZona.shape.claves.optional(), desde: z.number().nonnegative().optional(), hasta: z.number().positive().optional(), radio: z.number().min(10).max(120).optional()})
+				.refine((d) => Boolean(d.archivo) !== Boolean(d.claves), {message: 'lleva "claves" o "archivo", uno de los dos'}),
 		)
 		.default([]),
 	quitar: z.array(z.string().min(1)).default([]),
@@ -396,6 +412,8 @@ export function planear(e: EntradasPlan): Plan {
 	const titularInfo: InfoTitular = {texto: null, borrador: false, origen: '', revision: null, avisos: []};
 	let titular: Edicion['titular'] = null;
 	let cajaTitular: CajaVisible | null = null;
+	// El gancho de dos letras dura poco; el titular de siempre va todo el video.
+	const finTitular = Math.min(duracion, ctx.estiloTitular.dos_letras?.hasta_s ?? duracion);
 	{
 		const forzado = notas?.titular;
 		const borrador = forzado === undefined ? borradorTitular(palabras) : null;
@@ -417,13 +435,13 @@ export function planear(e: EntradasPlan): Plan {
 				titularInfo.avisos.push(`"${intento.texto.replace('\n', ' / ')}" trae ${rev.prohibidas.map((x) => x.descripcion).join(', ')} (voice.md): no lo uso`);
 				continue;
 			}
-			const c = colocarTitular({texto: intento.texto, t0: 0, t1: duracion}, ctx);
+			const c = colocarTitular({texto: intento.texto, t0: 0, t1: finTitular}, ctx);
 			titularInfo.avisos.push(...c.avisos);
 			if (!c.cabe) continue;
 			if (typeof forzado === 'object' && forzado?.caja) {
 				titularInfo.avisos.push('notas-director.json trae caja para el titular: se usa tal cual (validar.ts revisa que no toque tu cabeza)');
 			}
-			titular = {texto: intento.texto, desde: 0, hasta: duracion, caja: typeof forzado === 'object' && forzado?.caja ? forzado.caja : c.caja, tapaCabeza: true};
+			titular = {texto: intento.texto, desde: 0, hasta: finTitular, caja: typeof forzado === 'object' && forzado?.caja ? forzado.caja : c.caja, tapaCabeza: true};
 			cajaTitular = c.visible;
 			titularInfo.texto = intento.texto;
 			titularInfo.origen = intento.nota;
@@ -535,7 +553,7 @@ export function planear(e: EntradasPlan): Plan {
 		}
 		// Ancho por defecto: el de cada componente (terminal 960, demo 1000 horizontal o 900 vertical; Reel.tsx) o el medido (770).
 		const anchoPorTipo = tipo === 'motion' ? TARJETA_MOTION.ancho : esTerminal ? 960 : tipo === 'demo' ? ((p.encuadre ?? 'horizontal') === 'horizontal' ? 1000 : 900) : undefined;
-		const c = colocarInsert({t0: s, t1: hasta, layout: p.layout, aspecto, anchoDeseado: p.ancho ?? anchoPorTipo, evitar: cajaTitular ? [cajaTitular] : [], meme: p.layout === 'tarjeta' && esMeme(p.asset)}, ctx);
+		const c = colocarInsert({t0: s, t1: hasta, layout: p.layout, aspecto, anchoDeseado: p.ancho ?? anchoPorTipo, evitar: cajaTitular && s < finTitular ? [cajaTitular] : [], meme: p.layout === 'tarjeta' && esMeme(p.asset)}, ctx);
 		origenAvisos.push(...c.avisos);
 		let texto = p.texto ?? null;
 		if (texto && p.layout === 'tarjeta' && !c.tapaCabeza) {

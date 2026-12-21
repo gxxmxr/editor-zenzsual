@@ -14,7 +14,7 @@
  * la activa por defecto es TikTok Sans 600 y se cambia con `fuente` en el estilo (o `--fuente` en el agrupador).
  */
 
-export type IdFuente = 'tiktok-sans' | 'instrument-sans' | 'inter';
+export type IdFuente = 'tiktok-sans' | 'instrument-sans' | 'inter' | 'montserrat';
 
 export type ArchivoFuente = {
 	/** Ruta desde la raíz del proyecto. Es la misma para staticFile(), porque public/biblioteca → biblioteca. */
@@ -120,6 +120,25 @@ export const CANDIDATAS: Readonly<Record<IdFuente, CandidataFuente>> = {
 		altoMayuscula: 1490 / 2048,
 		unidadesEm: 2048,
 	},
+	// Solo 800: la pide el estilo Zenzsual TikTok para sus subtítulos.
+	montserrat: {
+		id: 'montserrat',
+		nombre: 'Montserrat',
+		familiaCss: 'Editor Montserrat',
+		licencia: 'OFL-1.1',
+		origen: `${RAW}/montserrat/Montserrat%5Bwght%5D.ttf`,
+		ejes: {},
+		archivos: {
+			800: {
+				ruta: 'biblioteca/fuentes/montserrat/Montserrat-ExtraBold.ttf',
+				sha256: '04530180b4d6e90b6d327323a03591cb5e9d61fecca7f0fcc6d877710889cd7a',
+			},
+		},
+		pesoBase: 800,
+		pesoResaltado: 800,
+		altoMayuscula: 700 / 1000,
+		unidadesEm: 1000,
+	},
 };
 
 export const IDS_FUENTE = Object.keys(CANDIDATAS) as IdFuente[];
@@ -198,6 +217,8 @@ export type EstiloSubtitulo = {
 	/** letter-spacing. */
 	espaciado_px: number;
 	mayusculas: boolean;
+	/** Todo en minúsculas, también al empezar la frase (si van las dos, gana `mayusculas`). */
+	minusculas?: boolean;
 	/** Quita la puntuación de las orillas de cada palabra al dibujarla (el texto de la EDL no cambia). */
 	quitar_puntuacion: boolean;
 	resaltado: ResaltadoSubtitulo;
@@ -246,13 +267,14 @@ const CIERRE_ORILLA = /[.,;:!?…»”’"')\]}]+$/u;
  * Texto que se dibuja (y se mide) para una palabra: aplica `quitar_puntuacion` y `mayusculas`.
  * Si quitar la puntuación la deja vacía, se queda como estaba.
  */
-export function textoVisible(t: string, estilo: Pick<EstiloSubtitulo, 'mayusculas' | 'quitar_puntuacion'>): string {
+export function textoVisible(t: string, estilo: Pick<EstiloSubtitulo, 'mayusculas' | 'minusculas' | 'quitar_puntuacion'>): string {
 	let texto = t;
 	if (estilo.quitar_puntuacion) {
 		const limpio = texto.replace(APERTURA_ORILLA, '').replace(CIERRE_ORILLA, '');
 		if (limpio.length > 0) texto = limpio;
 	}
-	return estilo.mayusculas ? texto.toLocaleUpperCase('es') : texto;
+	if (estilo.mayusculas) return texto.toLocaleUpperCase('es');
+	return estilo.minusculas ? texto.toLocaleLowerCase('es') : texto;
 }
 
 /** Descriptores de la fuente para el navegador: ascent = alto de mayúscula y descent = 0, así la línea base cae justo al pie de la caja. */

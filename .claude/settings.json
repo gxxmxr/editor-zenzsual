@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "EDITOR_WHISPER_MODELO": "C:/Users/GIOMAR/.cache/video-editor/modelos/ggml-large-v3-turbo-q5_0.bin"
+  },
   "permissions": {
     "deny": [
       "Read(~/.config/claude-editor/**)",

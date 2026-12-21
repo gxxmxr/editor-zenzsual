@@ -438,6 +438,8 @@ export function validarEdicion(datos: unknown, opciones: OpcionesValidar = {}): 
 		const ins = c.tipo === 'insert' ? e.inserts.find((x) => x.id === c.id) : null;
 		if (ins && ins.layout === 'pantalla-completa') continue;
 		revisado('R2');
+		// El gancho de dos letras usa el lugar de los subtítulos: solo estorba si hay alguno a la vez.
+		if (c.tipo === 'titular' && estiloTitular.dos_letras && !e.subtitulos.some((s) => s.desde < c.hasta - 1e-6 && s.hasta > c.desde + 1e-6)) continue;
 		const px = Math.min(c.caja.y1, franja.y1) - Math.max(c.caja.y0, franja.y0);
 		if (px > 0.5) {
 			fallar('R2', 'R2', c.id, `cruza la franja de subtítulos ${r1(px)} px (ocupa y=${c.caja.y0}–${c.caja.y1}; franja ${franja.y0}–${franja.y1}: ${franja.fuente})`);

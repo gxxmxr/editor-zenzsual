@@ -114,7 +114,7 @@ const Color = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 /** Estilo de subtítulo que se usó al agrupar (el ancho medido solo vale con este mismo estilo). */
 export const EstiloSubtitulosEdl = z
 	.object({
-		fuente: z.enum(['tiktok-sans', 'instrument-sans', 'inter']),
+		fuente: z.enum(['tiktok-sans', 'instrument-sans', 'inter', 'montserrat']),
 		peso: z.number().int().min(100).max(900),
 		tamano_px: z.number().positive(),
 		color: Color,
@@ -125,6 +125,7 @@ export const EstiloSubtitulosEdl = z
 		ancho_max: z.number().positive(),
 		espaciado_px: z.number(),
 		mayusculas: z.boolean(),
+		minusculas: z.boolean(),
 		quitar_puntuacion: z.boolean(),
 		resaltado: z
 			.object({activo: z.boolean(), peso: z.number().int().min(100).max(900), color: Color.nullable(), escala: z.number().positive()})
@@ -215,6 +216,22 @@ export const Zoom = z.object({
 	transicion: z.enum(['corte', 'suave']).default('suave'),
 });
 
+/** Tramo en que se calla la voz de la toma base (palabras sensibles). No toca el audio de los inserts ni los SFX. */
+export const Silencio = z.object({desde: segundos, hasta: segundos});
+
+/**
+ * Zona de la toma base que se desenfoca (un objeto sensible). x, y = CENTRO en base 1080×1920. Entre dos claves la caja
+ * se mueve en línea recta; antes de la primera y después de la última se queda quieta. Sigue a los zooms.
+ */
+export const DesenfoqueZona = z.object({
+	id: z.string().min(1),
+	desde: segundos,
+	hasta: segundos,
+	/** Radio del desenfoque en px base. */
+	radio: z.number().min(10).max(120).default(45),
+	claves: z.array(z.object({t: segundos, x: z.number(), y: z.number(), w: z.number().positive(), h: z.number().positive()})).min(1),
+});
+
 export const SfxExtra = z.object({en: segundos, sfx: Sfx});
 
 export const EdicionBase = z.object({
@@ -241,6 +258,8 @@ export const EdicionBase = z.object({
 	estilos: Estilos.default({}),
 	/** Estilo "texto vivo" (src/estilo/texto-vivo.ts): titulares detrás de ti, píldoras, notas, tarjetas y subtítulos pegados a ti. */
 	texto_vivo: TextoVivoEsquema.optional(),
+	silencios: z.array(Silencio).optional(),
+	desenfoques: z.array(DesenfoqueZona).optional(),
 	audio: z.object({lufs: z.number().min(-30).max(-6), pico_dbtp: z.number().min(-9).max(0)}),
 });
 
@@ -283,12 +302,17 @@ export const EdicionValidada = EdicionBase.superRefine((e, ctx) => {
 	e.zooms.forEach((s, i) => revisarTramo(s, ['zooms', i]));
 	e.efectos.forEach((s, i) => revisarTramo(s, ['efectos', i]));
 	if (e.titular) revisarTramo(e.titular, ['titular']);
+	e.silencios?.forEach((s, i) => revisarTramo(s, ['silencios', i]));
+	e.desenfoques?.forEach((s, i) => {
+		revisarTramo(s, ['desenfoques', i]);
+		if (s.claves.some((c, k) => k > 0 && c.t <= s.claves[k - 1].t)) ctx.addIssue({code: 'custom', path: ['desenfoques', i, 'claves'], message: 'las claves van en orden: t siempre sube'});
+	});
 	e.texto_vivo?.elementos.forEach((s, i) => revisarTramo(s, ['texto_vivo', 'elementos', i]));
 	e.sfx_extra.forEach((s, i) => {
 		if (s.en > e.duracion_s) ctx.addIssue({code: 'custom', path: ['sfx_extra', i], message: `suena en ${s.en} s, después del final`});
 	});
 
-	const ids = [...e.subtitulos, ...e.tarjetas, ...e.stickers, ...e.inserts, ...e.zooms, ...e.efectos, ...(e.texto_vivo?.elementos ?? [])].map((x) => x.id);
+	const ids = [...e.subtitulos, ...e.tarjetas, ...e.stickers, ...e.inserts, ...e.zooms, ...e.efectos, ...(e.desenfoques ?? []), ...(e.texto_vivo?.elementos ?? [])].map((x) => x.id);
 	const repetidos = ids.filter((id, i) => ids.indexOf(id) !== i);
 	if (repetidos.length > 0) {
 		ctx.addIssue({code: 'custom', path: [], message: `ids repetidos: ${[...new Set(repetidos)].join(', ')}`});

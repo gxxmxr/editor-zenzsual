@@ -7,6 +7,7 @@ import type {Edicion} from '../esquema/edicion';
 import {BASE_ALTO, BASE_ANCHO, candidata} from '../estilo/fuentes';
 import {cuadrosDe, partirEnDos, pesoReal, renglones, resolverEstiloTitular, tamanoDeLetra} from '../estilo/capas';
 import {cargarFuenteCapa} from './Tarjeta';
+import {TitularDosLetras} from './TitularDosLetras';
 
 /**
  * Titular fijo arriba de la cabeza, todo el video. Coordenadas base 1080×1920 (va dentro del contenedor ×4/3).
@@ -145,9 +146,10 @@ export type PropsCapaTitular = {
 export const CapaTitular: React.FC<PropsCapaTitular> = ({titular, estilo}) => {
 	if (!titular) return null;
 	const c = cuadrosDe(titular);
+	const e = resolverEstiloTitular(estilo);
 	return (
 		<Sequence from={c.desde} durationInFrames={c.duracion} layout="none" name="titular">
-			<Titular titular={titular} estilo={estilo} />
+			{e.dos_letras ? <TitularDosLetras titular={titular} estilo={e.dos_letras} x={e.x} y={e.y} /> : <Titular titular={titular} estilo={estilo} />}
 		</Sequence>
 	);
 };

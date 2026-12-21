@@ -1,0 +1,178 @@
+{
+ "u1": {
+  "duracion_s": 2.0,
+  "productos": [
+   "biblioteca/productos/libizenzs.png",
+   "biblioteca/productos/byebye-sin-melatonina.png"
+  ],
+  "frases": [
+   {
+    "desde": 0,
+    "icono": "corazon",
+    "palabras": [
+     {
+      "t": "tenemos",
+      "d": 0.34
+     },
+     {
+      "t": "que",
+      "d": 0.65
+     },
+     {
+      "t": "cuidar",
+      "d": 0.77,
+      "clave": true
+     },
+     {
+      "t": "nuestro",
+      "d": 1.14
+     },
+     {
+      "t": "bienestar",
+      "d": 1.36,
+      "clave": true
+     }
+    ]
+   }
+  ]
+ },
+ "u2": {
+  "duracion_s": 8.7333,
+  "productos": [
+   "biblioteca/productos/libizenzs.png",
+   "biblioteca/productos/byebye-sin-melatonina.png"
+  ],
+  "frases": [
+   {
+    "desde": 0,
+    "icono": "brillo",
+    "palabras": [
+     {
+      "t": "que",
+      "d": 0.19
+     },
+     {
+      "t": "apoyan",
+      "d": 0.42
+     },
+     {
+      "t": "tu",
+      "d": 0.79
+     },
+     {
+      "t": "bienestar",
+      "d": 1.04,
+      "clave": true
+     },
+     {
+      "t": "general",
+      "d": 1.49,
+      "clave": true
+     }
+    ]
+   },
+   {
+    "desde": 2.28,
+    "icono": "sol",
+    "palabras": [
+     {
+      "t": "tu",
+      "d": 2.34
+     },
+     {
+      "t": "energía",
+      "d": 2.7,
+      "clave": true
+     },
+     {
+      "t": "diaria",
+      "d": 2.95,
+      "clave": true
+     }
+    ],
+    "escena": "dia",
+    "foco": 0,
+    "chip": "con el desayuno",
+    "etiquetas": [
+     "LibiZenzs",
+     "90 cápsulas",
+     "suplemento"
+    ]
+   },
+   {
+    "desde": 3.74,
+    "icono": "luna",
+    "palabras": [
+     {
+      "t": "favorecen",
+      "d": 3.8
+     },
+     {
+      "t": "tu",
+      "d": 4.3
+     },
+     {
+      "t": "descanso",
+      "d": 4.56,
+      "clave": true
+     },
+     {
+      "t": "nocturno",
+      "d": 4.98,
+      "clave": true
+     }
+    ],
+    "escena": "noche",
+    "foco": 1,
+    "chip": "cada noche",
+    "etiquetas": [
+     "sin hormonas",
+     "sin melatonina",
+     "vegano"
+    ]
+   },
+   {
+    "desde": 5.74,
+    "icono": "flor",
+    "palabras": [
+     {
+      "t": "y",
+      "d": 5.8
+     },
+     {
+      "t": "acompañan",
+      "d": 6.25
+     },
+     {
+      "t": "los",
+      "d": 6.71
+     },
+     {
+      "t": "cambios",
+      "d": 6.99,
+      "clave": true
+     },
+     {
+      "t": "naturales",
+      "d": 7.49,
+      "clave": true
+     },
+     {
+      "t": "de",
+      "d": 7.88
+     },
+     {
+      "t": "esta",
+      "d": 8.13
+     },
+     {
+      "t": "etapa",
+      "d": 8.28
+     }
+    ],
+    "escena": "ciclo",
+    "chip": "tu rutina diaria"
+   }
+  ]
+ }
+}

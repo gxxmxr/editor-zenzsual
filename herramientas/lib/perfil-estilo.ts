@@ -17,6 +17,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
 import {z} from 'zod';
+import {EstiloSubtitulosEdl} from '../../src/esquema/edicion.ts';
 import {GUIA_REELS, type DecisionZona} from '../../src/estilo/zona-segura.ts';
 import {leerCreador, RAIZ_CREADOR} from './creador.ts';
 import {fallo} from './fallo.ts';
@@ -50,6 +51,18 @@ export const RitmoMotorEsquema = z.looseObject({
 	tarjetas_con_emoji: z.number().min(0).max(1).optional(),
 	fuente: Decision,
 });
+/** Subtítulos que decide el estilo: pisan campo por campo lo medido en estilo/estilo.json. */
+export const SubtitulosMotorEsquema = EstiloSubtitulosEdl.extend({
+	min_palabras: z.number().int().min(1).max(3).optional(),
+	max_palabras: z.number().int().min(1).max(3).optional(),
+});
+/** Titular que decide el estilo. Con `dos_letras` es un gancho corto (src/estilo/titular-dos-letras.ts). */
+export const TitularMotorEsquema = z.looseObject({
+	hasta_s: z.number().min(0.5).max(10),
+	x: z.number(),
+	y: z.number(),
+	dos_letras: z.looseObject({}),
+}).partial();
 /** Una decisión fechada del estilo (cita y contexto): solo documenta, el motor no la lee. */
 export const DecisionFechadaEsquema = z.looseObject({fecha: z.string(), tema: z.string(), cita: z.string().optional(), nota: z.string().optional()});
 
@@ -64,6 +77,8 @@ export const PerfilMotorEsquema = z.looseObject({
 	/** Ritmo objetivo del director (null: el medido en estilo/estilo.json → ritmo). */
 	ritmo: RitmoMotorEsquema.nullable(),
 	decisiones: z.array(DecisionFechadaEsquema),
+	subtitulos: SubtitulosMotorEsquema.optional(),
+	titular: TitularMotorEsquema.optional(),
 });
 
 export type PerfilMotor = z.infer<typeof PerfilMotorEsquema> & {
@@ -144,13 +159,15 @@ export function leerPerfilMotor(opciones: {raiz?: string; estilo?: string} = {})
 		throw fallo('leer el perfil del estilo', `${rel(raiz, ruta)} trae un "motor" con forma mala (${detalle})`, 'corrígelo (forma en herramientas/lib/perfil-estilo.ts)', 2, r.error.issues);
 	}
 	const p = r.data;
-	const claves = (['velocidad', 'aires', 'zona', 'ritmo', 'decisiones'] as const).filter((k) => p[k] !== undefined);
+	const claves = (['velocidad', 'aires', 'zona', 'ritmo', 'decisiones', 'subtitulos', 'titular'] as const).filter((k) => p[k] !== undefined);
 	return {
 		...base,
 		...(p.velocidad !== undefined ? {velocidad: p.velocidad} : {}),
 		...(p.aires !== undefined ? {aires: p.aires} : {}),
 		...(p.ritmo !== undefined ? {ritmo: p.ritmo} : {}),
 		...(p.decisiones !== undefined ? {decisiones: p.decisiones} : {}),
+		...(p.subtitulos !== undefined ? {subtitulos: p.subtitulos} : {}),
+		...(p.titular !== undefined ? {titular: p.titular} : {}),
 		zona: {...base.zona, ...(p.zona ?? {})} as DecisionZona,
 		origen: {...base.origen, claves},
 	};

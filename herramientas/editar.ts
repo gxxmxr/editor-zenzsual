@@ -51,7 +51,8 @@ function guardarRegistro(r: Registro): void {
 function etapa(r: Registro, nombre: string, script: string, args: string[]): void {
 	const inicio = Date.now();
 	console.log(`\n▶ ${nombre}`);
-	const res = spawnSync('npx', ['tsx', script, ...args], {cwd: RAIZ, stdio: 'inherit', env: process.env});
+	// Sin `npx`: en Windows es npx.cmd y spawnSync no lo encuentra (salía con código null).
+	const res = spawnSync(process.execPath, [join(RAIZ, 'node_modules', 'tsx', 'dist', 'cli.mjs'), script, ...args], {cwd: RAIZ, stdio: 'inherit', env: process.env});
 	const ok = res.status === 0;
 	r.etapas.push({etapa: nombre, inicio: new Date(inicio).toISOString(), duracion_s: Math.round((Date.now() - inicio) / 100) / 10, ok});
 	guardarRegistro(r);

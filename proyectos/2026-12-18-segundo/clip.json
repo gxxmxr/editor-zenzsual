@@ -1,0 +1,117 @@
+{
+ "video": "original.mp4",
+ "palabras": [
+  "palabras.json"
+ ],
+ "congelar_inicio": 6,
+ "piezas": [
+  {
+   "a": 4.31,
+   "b": 8.96,
+   "respiro": 0.2
+  },
+  {
+   "a": 15.84,
+   "b": 16.82,
+   "respiro": 0.13
+  },
+  {
+   "a": 16.84,
+   "b": 25.56,
+   "respiro": 0.07
+  },
+  {
+   "a": 27.91,
+   "b": 33.35,
+   "respiro": 0.03
+  },
+  {
+   "a": 35.92,
+   "b": 38.46,
+   "respiro": 0.1
+  },
+  {
+   "a": 41.5,
+   "b": 43.08,
+   "respiro": 0.03
+  },
+  {
+   "a": 49.97,
+   "b": 53.74,
+   "respiro": 0.1
+  },
+  {
+   "a": 53.78,
+   "b": 59.16,
+   "respiro": 0.1
+  },
+  {
+   "anim": "voz/broll-renova.mp4",
+   "props": "voz/broll.json",
+   "clave": "renova",
+   "voz": [
+    [
+     65.54,
+     66.55
+    ],
+    [
+     70.67,
+     73.52
+    ],
+    [
+     76.94,
+     80.45
+    ]
+   ],
+   "entrada": 0.12,
+   "cola": 0.1,
+   "entre": 0.09
+  }
+ ],
+ "cierre": {
+  "fondo": "o55.7",
+  "texto": [
+   1250,
+   1380
+  ]
+ },
+ "titular": {
+  "y": 1262,
+  "l1": "Una mujer que se siente",
+  "l2": "con molestias"
+ },
+ "lufs": -15.7,
+ "subtitulos": {
+  "tam": 72,
+  "base": 1344,
+  "cambios": [
+   {
+    "desde": 15.8,
+    "hasta": 16.03,
+    "caja": [
+     348,
+     733
+    ],
+    "texto": "se"
+   },
+   {
+    "desde": 49.9,
+    "hasta": 50.2,
+    "caja": [
+     404,
+     679
+    ],
+    "texto": "que"
+   },
+   {
+    "desde": 51.3,
+    "hasta": 51.95,
+    "caja": [
+     356,
+     721
+    ],
+    "texto": "tremella"
+   }
+  ]
+ }
+}

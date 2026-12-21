@@ -63,7 +63,8 @@ import {
 	type EstiloTitular,
 } from '../src/estilo/capas.ts';
 import {archivoFuente, candidata, resolverEstilo as resolverEstiloSubtitulo, type IdFuente} from '../src/estilo/fuentes.ts';
-import {ZONA_SEGURA} from '../src/estilo/zona-segura.ts';
+import {disponerDosLetras, LETRAS_TITULAR} from '../src/estilo/titular-dos-letras.ts';
+import {fueraDeZona, ZONA_SEGURA} from '../src/estilo/zona-segura.ts';
 import {cajaMotion} from '../src/estilo/motion.ts';
 import {cajaFlotante} from '../src/estilo/flotante.ts';
 import {barbillaMax, bocaDeCuadro, bocaMax, bocaMedida, cajaCara, cobertura, coronillaMin, leerCara, type CaraConsultable, type ZoomCara} from './lib/cara.ts';
@@ -281,6 +282,12 @@ export function geometriaTitular(titular: {texto: string; caja?: {x?: number; y?
 	const escalaCaja = titular.caja?.escala ?? 1;
 	const x = titular.caja?.x ?? e.x;
 	const y = titular.caja?.y ?? e.y;
+	if (e.dos_letras) {
+		const medir = (ruta: string) => (t: string, tam: number) => medirTexto(join(RAIZ, ruta), t, tam).avance;
+		const d = disponerDosLetras(titular.texto, e.dos_letras, {x, y, escala: escalaCaja}, medir(LETRAS_TITULAR.uno.ruta), medir(LETRAS_TITULAR.dos.ruta));
+		const uno = d.uno ? {x0: x - d.uno.ancho / 2, x1: x + d.uno.ancho / 2, y0: d.total.y0, y1: d.uno.base} : null;
+		return {lineas: [d.uno?.texto, d.dos.texto].filter((t): t is string => Boolean(t)), k: d.k, tamano: d.dos.tamano, x, y, cajas: uno ? [uno, d.caja] : [d.caja], caja: d.total};
+	}
 	const tamano = tamanoDeLetra(e.fuente, e.alto_mayuscula_px) * escalaCaja;
 	const borde = e.borde_px * escalaCaja;
 	const medir = (t: string) => avanceTexto(e.fuente, e.peso, t, tamano);
@@ -810,6 +817,23 @@ export function colocarTitular(p: PedidoTitular, ctx: ContextoLayout): Resultado
 		const g = con(y, k);
 		return {caja: {x: BASE_W / 2, y: r1(y), ...(k !== 1 ? {escala: k} : {})}, visible: redondearCaja(g.caja), lineas: g.lineas, cabe, tapaCabeza: true, cabeza, avisos};
 	};
+	if (e.dos_letras) {
+		// Va a la altura del pecho: si tu cara baja hasta ahí, se pone debajo de la barbilla (o no cabe).
+		const en = (y: number, cabe: boolean): ResultadoTitular => {
+			const g = geometriaTitular({texto: p.texto, caja: {x: e.x, y}}, e);
+			return {caja: {x: e.x, y: r1(y)}, visible: redondearCaja(g.caja), lineas: g.lineas, cabe, tapaCabeza: true, cabeza, avisos};
+		};
+		const normal = en(e.y, true);
+		if (!cabeza) avisos.push('sin cara.json: el titular va en su lugar sin revisar tu cara');
+		if (!cabeza || encimeVertical(normal.visible, {...cabeza, y1: cabeza.y1 + aire}) === 0) return normal;
+		const bajado = en(e.y + cabeza.y1 + aire - normal.visible.y0, true);
+		if (fueraDeZona(bajado.visible, 'amplia').length === 0) {
+			avisos.push(`tu barbilla llega a y=${r1(cabeza.y1)}: bajé el titular a y=${bajado.caja.y} para no taparte la cara`);
+			return bajado;
+		}
+		avisos.push(`tu barbilla llega a y=${r1(cabeza.y1)} y el titular ya no cabe debajo: acórtalo o dale su lugar en las notas`);
+		return {...normal, cabe: false};
+	}
 	if (!ctx.cara) avisos.push('sin cara.json: el titular va en su lugar medido sin revisar la cabeza');
 	let g = con(yMed, 1);
 	if (!choca(g.caja)) return salida(yMed, 1, true);

@@ -7,9 +7,11 @@ import {Audio, Video} from '@remotion/media';
 import {aCuadro, dbAGanancia, volumenSfx, type Edicion} from '../esquema/edicion';
 import {resolverEstilo} from '../estilo/fuentes';
 import {franjaSubtitulos, llevaFranja} from '../estilo/franja';
+import {vozCallada} from '../estilo/sensible';
 import {TERMINAL_POR_DEFECTO} from '../estilo/terminal';
 import {DemoPantalla} from './DemoPantalla';
 import {ConDesenfoque} from './Desenfoque';
+import {DesenfoqueZonas} from './DesenfoqueZonas';
 import {ConFondoFlotante} from './Flotante';
 import {CapaInserts} from './Insert';
 import {MotionInsert} from './motion/MotionInsert';
@@ -121,7 +123,8 @@ export const Reel: React.FC<Edicion> = (edicion) => {
 			<ConDesenfoque efectos={edicion.efectos ?? []}>
 				<ConFondoFlotante inserts={inserts}>
 					<ConZoom zooms={edicion.zooms}>
-						<Video src={staticFile(edicion.base)} objectFit="cover" style={{width: '100%', height: '100%'}} />
+						<Video src={staticFile(edicion.base)} objectFit="cover" style={{width: '100%', height: '100%'}} volume={edicion.silencios?.length ? (f) => (vozCallada(f, edicion.silencios) ? 0 : 1) : 1} />
+						<DesenfoqueZonas zonas={edicion.desenfoques} />
 					</ConZoom>
 				</ConFondoFlotante>
 			</ConDesenfoque>

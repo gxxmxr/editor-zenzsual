@@ -10,15 +10,19 @@
  * - Subtítulos: proyectos/<slug>/subtitulos.json (los subtítulos y el estilo con que se midió su ancho).
  * - Dirección: si existe proyectos/<slug>/direccion.json (lo escribe el director: titular, tarjetas,
  *   stickers, inserts, zooms, efectos, sfx_extra, resaltar_palabras), se copia tal cual.
+ * - Lo sensible: notas-director.json → `silenciar` y `desenfocar` (herramientas/lib/silenciar.ts).
  * Nunca sobrescribe: escribe la versión siguiente a la más alta que exista y la valida con validar.ts.
  * Sale con 0, 1 o 2 (ver herramientas/lib/fallo.ts).
  */
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {EdicionBase, edicionVacia, type Edicion} from '../src/esquema/edicion';
+import {leerNotas} from './lib/director/plan';
+import type {Palabra} from './lib/director/texto';
 import {correr, esPrincipal, fallo} from './lib/fallo';
 import {RAIZ} from './lib/manifest';
 import {esSlugValido, REGLA_SLUG} from './lib/slug';
+import {aplicarDesenfoques, aplicarSilencios, quitarSubtitulosDelGancho} from './lib/silenciar';
 import {validarEdicion} from './validar';
 
 const USO = 'npx tsx herramientas/armar-edl.ts <slug>';
@@ -82,7 +86,23 @@ export function armarEdicion(slug: string, dirProyecto: string): Edicion {
 		const detalle = r.error.issues.map((i) => `${i.path.join('.') || '(raíz)'}: ${i.message}`).join('; ');
 		throw fallo('armar la edición', `lo que juntaron las etapas no cumple el contrato (${detalle})`, 'revisa subtitulos.json y direccion.json', 2);
 	}
-	return r.data;
+	return conLoSensible(quitarSubtitulosDelGancho(r.data), dirProyecto);
+}
+
+/** Calla palabras y desenfoca zonas según notas-director.json. */
+function conLoSensible(edicion: Edicion, dir: string): Edicion {
+	const rutaNotas = join(dir, 'notas-director.json');
+	if (!existsSync(rutaNotas)) return edicion;
+	const {notas, problemas} = leerNotas(leerJson(rutaNotas, 'leer las notas del director'));
+	if (!notas) throw fallo('leer notas-director.json', problemas.join('; '), 'corrige las notas', 2, problemas);
+	let e = edicion;
+	if (notas.silenciar.length > 0) {
+		const rutaPalabras = join(dir, 'transcripcion-base.json');
+		if (!existsSync(rutaPalabras)) throw fallo('silenciar palabras', 'falta transcripcion-base.json', 'corre primero cortes.ts', 2);
+		const {palabras = []} = leerJson(rutaPalabras, 'leer la transcripción') as {palabras?: Palabra[]};
+		e = aplicarSilencios(e, palabras, notas.silenciar);
+	}
+	return aplicarDesenfoques(e, notas.desenfocar, dir);
 }
 
 async function main(): Promise<void> {

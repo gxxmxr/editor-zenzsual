@@ -279,7 +279,7 @@ describe('resumen y PATH', () => {
 
 describe('fuentes OFL en TypeScript', () => {
 	it('cubre lo mismo que los scripts .sh y todo trae sha256', () => {
-		expect(archivosFuentes()).toHaveLength(14);
+		expect(archivosFuentes()).toHaveLength(16);
 		for (const f of FAMILIAS_OFL) {
 			expect(f.ofl.sha256).toMatch(/^[0-9a-f]{64}$/);
 			if (Array.isArray(f.instancias)) for (const i of f.instancias) expect(i.sha256).toMatch(/^[0-9a-f]{64}$/);
